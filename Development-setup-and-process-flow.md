@@ -24,4 +24,15 @@
        ("Save Actions" option in Eclipse, in IntelliJ there is a plugin named "Save Actions")
 
 # Development process flow
-TBD
+1. Create/assign to issue on [board](https://github.com/devonfw/devonfw-testing#workspaces/mr-checker-5cd17480788ba81d13cd5a27/board?repos=96767095)
+2. Create branch in [repository](https://github.com/devonfw-forge/mrchecker-source) using "branch: " button
+    - branch name should start with `feature/` or `bugfix/` prefix - please do not create branches without a prefix
+    - branch name should contain issue number for easier tracking and some short description (e.g. `feature/issue-123-my-feature`)
+    - branch should be created based on `develop` branch
+3. Checkout branch on your local machine
+    - using `git` tool:
+        - `git fetch` and then `git checkout <branch_name>`
+        OR
+        - `git pull` and then `git checkout <branch_name>`
+    - using IntelliJ:
+        - 

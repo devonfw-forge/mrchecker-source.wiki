@@ -152,7 +152,7 @@ Examples of use of DI in MrChecker:
  
 === PARAMETERS & CONFIGS 
 
-*Parameter types *
+*Parameter types*
 
 Core Module facilitates management of 3 existing type of parameters that can be used in MrChecker: 
 
@@ -173,139 +173,47 @@ Then developer can use properties in named injections. That is possible because 
  
 *Example* - Selenium Module runtime parameters 
 
- 
+image::img/runtimeparameters.PNG["Observer patters", width="450", link="img/runtimeparameters.PNG"] 
 
-Machine generated alternative text:
-pub enum 
-BROWSER ( 
-untimeparametersselenium implements Runtimeparametersl 
-"browser", " chrome" ) 
-BROWSER VERSION( "browserVersion" , 
-SELENILR•T GRID ( " seleniumGrid" , 
-BROWSER OPTIONS ( "browseroptions 
-public Map<String, Object> getVaIues() [ 
-return Arrays . asList (this . split ( regex 
-. stream ( ) 
-// remove ty npu t s 
-. map (i — > 
-i. split( regex: 
-limit: 2) ) 
-// split to key, value. Not more than one time 
-. map(i —> new String [ ] [ i [O] 
-( i . length 
-// if value is empty, set empty 
-private St r I ng 
-protected String 
-private St r I ng 
-. collect (Collectors . toMap( 
-pa ramName ; 
-pa ramVa Iue ; 
-de fau I tVa Iue ; 
-— > (Object) convertToCorreotType ( i [I] . trim 
-String default Value) 
-Runtime parameters Selenium ( String paramName , 
-p r iva te 
-this . paramName = paramName ; 
-this . defaultVaIue = default Value ; 
-setVaIue ( ) ; 
- 
+*Initialization of parameters*
 
-Initialization of parameters 
 
- 
-
-In BasePage static block is used to initiate paramaters. Actions contained in that block are only executed once in an entire lifecycle of application. 
+In BasePage *static block* is used to initiate paramaters. Actions contained in that block are only executed once in an entire lifecycle of application. 
 
  
 
 static{ 
 
-//GetanalyticsinstancecreatedinBaseTets 
+   //GetanalyticsinstancecreatedinBaseTets 
 
-analytics=BaseTest.getAnalytics(); 
+   analytics=BaseTest.getAnalytics(); 
 
- 
+   //Getandthensetpropertiesinformationfromselenium.settingsfile 
 
-//Getandthensetpropertiesinformationfromselenium.settingsfile 
+   propertiesFileSettings=setPropertiesSettings(); 
 
-propertiesFileSettings=setPropertiesSettings(); 
+   //ReadSystemormavenparameters 
 
- 
+   setRuntimeParametersSelenium(); 
 
-//ReadSystemormavenparameters 
-
-setRuntimeParametersSelenium(); 
-
- 
-
-//ReadEnvironmentvariableseitherfromenvironmnets.csvoranyotherinputdata. 
-
-setEnvironmetInstance(); 
-
+   //ReadEnvironmentvariableseitherfromenvironmnets.csvoranyotherinputdata. 
+   setEnvironmetInstance(); 
 } 
 
- 
+*Encoding passwords*
 
- 
+In resources one more config file can be found - secretData. It holds a key that is used to encode and decode passwords. Encoded passwords can be then stored in environments.csv. Since secretData holds a secret it should be added to .gitignore.  Developers and CI tools such as Jenkins should have it locally installed (e.g. Jenkins can use Credentials Binding plugin to use *withCredentials* code block). 
 
-Encoding passwords 
-
- 
-
-In resources one more config file can be found - secretData. It holds a key that is used to encode and decode passwords. Encoded passwords can be then stored in environments.csv. Since secretData holds a secret it should be added to .gitignore.  Developers and CI tools such as Jenkins should have it locally installed (e.g. Jenkins can use Credentials Binding plugin to use withCredentials code block). 
-
- 
-
-Example Module 
-
- 
+*Example Module*
 
 Let us re-cap on what one can find in example module and what files need to be adjusted when a new module is created. 
 
- 
 
-Machine generated alternative text:
-mrchecker-example-module 
-> • logs 
-pipelines 
-main 
-v java 
-com.capgemini.mrchecker.example.core 
-base 
-v driver 
-o 
-DriverManage 
-properties 
-PropertiesFileSetting 
-runtime 
-RuntimeParameter 
-O 
-) BasePage 
-resources 
-enviroments 
-environments.csv 
-O 
-secretData 
-O 
-settings.properties 
-test 
-v java 
-com.capgemini.mrchecker.example 
-BasePageTest 
-_ resources 
-settings.properties 
-.classpath 
-.project 
-maven build cmd.txt 
-mrchecker-example-module.eml 
-mrchecker-example-module.iml 
-m 
-pom.xml 
- 
+image::img/examplemodule.PNG["Observer patters", width="450", link="img/examplemodule.PNG"] 
+
+
 
 (1) BasePage - implements method that will be called on important test events such as failure or success. Initialization of parameters happens here before class is loaded.  In BasePage we will find registration of Module as Test Observer and getDriver method. All Module Pages will have to extend BasePage 
-
- 
 
 (2) All tests must extend BaseTest from Core Module. Core Module BaseTest class registers test watcher that will notify Module on test events (it will call methods from Module BasePage) 
 

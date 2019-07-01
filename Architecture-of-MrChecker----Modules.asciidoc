@@ -183,19 +183,12 @@ In BasePage *static block* is used to initiate paramaters. Actions contained in 
  
 
 static{ 
-
    //GetanalyticsinstancecreatedinBaseTets 
-
    analytics=BaseTest.getAnalytics(); 
-
    //Getandthensetpropertiesinformationfromselenium.settingsfile 
-
    propertiesFileSettings=setPropertiesSettings(); 
-
    //ReadSystemormavenparameters 
-
    setRuntimeParametersSelenium(); 
-
    //ReadEnvironmentvariableseitherfromenvironmnets.csvoranyotherinputdata. 
    setEnvironmetInstance(); 
 } 
@@ -208,10 +201,7 @@ In resources one more config file can be found - secretData. It holds a key that
 
 Let us re-cap on what one can find in example module and what files need to be adjusted when a new module is created. 
 
-
 image::img/examplemodule.PNG["Observer patters", width="450", link="img/examplemodule.PNG"] 
-
-
 
 (1) BasePage - implements method that will be called on important test events such as failure or success. Initialization of parameters happens here before class is loaded.  In BasePage we will find registration of Module as Test Observer and getDriver method. All Module Pages will have to extend BasePage 
 

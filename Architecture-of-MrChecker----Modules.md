@@ -1,5 +1,6 @@
-![](img/lists.png)
-Will be formattted soon.
+![](https://github.com/devonfw-forge/mrchecker-source/wiki/img/lists.png)
+image:img/lists.png["MrChecker logo", width="450", link="img/lists.png"] 
+
 
 INTRODUCTION 
 

@@ -11,11 +11,11 @@ image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"]
 
 *Core Module*:  provides common features to all functional modules. Manages other modules. For instance it allows to control in one place: 
 
-Parallelization of tests and test execution (e.g. JUnit management) 
+*Parallelization of tests and test execution (e.g. JUnit management) 
 
-Logging 
+*Logging 
 
-Loading properties, environment and runtime parameters. 
+*Loading properties, environment and runtime parameters. 
 
 Core Module does not have strong dependency to functional modules which allows for greater modularity and ease of maintenance. 
 

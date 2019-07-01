@@ -150,79 +150,28 @@ Examples of use of DI in MrChecker:
  ... } 
 
  
-PARAMETERS & CONFIGS 
+=== PARAMETERS & CONFIGS 
 
- 
-
-Parameter types 
-
- 
+*Parameter types *
 
 Core Module facilitates management of 3 existing type of parameters that can be used in MrChecker: 
 
- 
+image::img/example-module.PNG["Observer patters", width="450", link="img/example-module.PNG"] 
 
- 
+* *Properties* (1 and 2) : each module has its own property file, named *settings.properties*. Properties are used to toggle ON/OFF entire features or behaviours. For instance in Selenium Module one can disable driver auto-update by specifying:  selenium.driverAutoUpdate=true. When creating new module developer should make corresponding changes in the following module files: 
 
-Machine generated alternative text:
-mrchecker-example-module 
-> • logs 
-pipelines 
-main 
-v java 
-com.capgemini.mrchecker.example.core 
-v base 
-v driver 
-DriverManager 
-properties 
-PropertiesFileSettings 
-runtime 
-O 
-RuntimeParameters 
-BasePage 
-resources 
-enviroments 
-O 
-environments.csv 
-secretData 
-O 
-settings.properties 
- 
-
- 
-
-Properties (1 and 2) : each module has its own property file, named settings.properties. Properties are used to toggle ON/OFF entire features or behaviours. For instance in Selenium Module one can disable driver auto-update by specifying:  selenium.driverAutoUpdate=true. When creating new module developer should make corresponding changes in the following module files: 
-
-Machine generated alternative text:
-settings.properties 
-name . property 1=This is value for prop I 
-name . property 2=This is value for prop 2 
-PropertiesFileSettingsjava 
-import com. google . inject . Infect; 
-import com. google . inject . name . Named; 
-public class propertiesFiIeSettings [ 
-private String property I 
-private String property 2 
-"How are 
-"What is 
-you" ; 
-your 
-// t value 
-// t value 
-today success " ; 
- 
+image::img/properties.PNG["Observer patters", width="450", link="img/properties.PNG"] 
 
 Then developer can use properties in named injections. That is possible because class binding occures in setPropertiesSettings() method in BasePage. 
 
  
 
-Environment variables (3) : are defined in environments.csv file. As name suggests environment.csv file should contain elements that have different values based on environment against which tests are run. e.g. URL for an API end-point can be a good example here. Management of environment variables happens in the Core Module through the use of core.base.environment.EnvironmentModule class which is a provider for DependencyInjection mechanism described above. The SpreadsheetEnvironmentService class will use environments.csv file from module from which injector is requested. 
+* *Environment variables* (3) : are defined in *environments.csv* file. As name suggests environment.csv file should contain elements that have different values based on environment against which tests are run. e.g. URL for an API end-point can be a good example here. Management of environment variables happens in the Core Module through the use of core.base.environment.EnvironmentModule class which is a provider for DependencyInjection mechanism described above. The SpreadsheetEnvironmentService class will use environments.csv file from module from which injector is requested. 
 
-Run-time parameters:   can be specified dynamically when tests are run and correspond to maven -Dparameter1, -Dparameter2,...  variables.  An example use of run-time parameter is "mvn clean test -Dbrowser=firefox".  They are used to run tests in different configurations.  
+* *Run-time parameters*:   can be specified dynamically when tests are run and correspond to maven -D*parameter1*, -D*parameter2*,...  variables.  An example use of run-time parameter is "mvn clean test -D*browser*=firefox".  They are used to run tests in different configurations.  
 
  
-
-      Example - Selenium Module runtime parameters 
+*Example* - Selenium Module runtime parameters 
 
  
 

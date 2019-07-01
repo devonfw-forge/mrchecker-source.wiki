@@ -35,11 +35,11 @@ Core Module does not have strong dependency to functional modules which allows f
 
 Architecture of MrChecker make use of the following 3 principal design patterns or techniques: 
 
-. Observer pattern 
+* Observer pattern 
 
-. Page Object Model pattern 
+* Page Object Model pattern 
 
-. Dependency Injection  
+* Dependency Injection  
 
  
 
@@ -203,16 +203,16 @@ Let us re-cap on what one can find in example module and what files need to be a
 
 image::img/examplemodule.PNG["Observer patters", width="450", link="img/examplemodule.PNG"] 
 
-(1) BasePage - implements method that will be called on important test events such as failure or success. Initialization of parameters happens here before class is loaded.  In BasePage we will find registration of Module as Test Observer and getDriver method. All Module Pages will have to extend BasePage 
+*(1) BasePage* - implements method that will be called on important test events such as failure or success. Initialization of parameters happens here before class is loaded.  In BasePage we will find registration of Module as Test Observer and getDriver method. All Module Pages will have to extend BasePage 
 
-(2) All tests must extend BaseTest from Core Module. Core Module BaseTest class registers test watcher that will notify Module on test events (it will call methods from Module BasePage) 
+*(2)* All tests must extend BaseTest from Core Module. Core Module BaseTest class registers test watcher that will notify Module on test events (it will call methods from Module BasePage) 
 
-(3), (4) properties need to be defined in these two files. Dependency Injection is used to set properties values based on the settings.properties file.   
+*(3), (4)* properties need to be defined in these two files. Dependency Injection is used to set properties values based on the settings.properties file.   
 
-(5) environments.csv holds environment variables, Core Module handles initiation of this parameters 
+*(5)* environments.csv holds environment variables, Core Module handles initiation of this parameters 
 
-(6) secretData contains a secret used to encrypt and decrypt sensitive data, it should never be distributed with code 
+*(6)* secretData contains a secret used to encrypt and decrypt sensitive data, it should never be distributed with code 
 
-(7) here runtime parameters are managed, one specifies them with -D maven switch 
+*(7)* here runtime parameters are managed, one specifies them with -D maven switch 
 
-(8) DriverManager handles driver creation 
+*(8)* DriverManager handles driver creation 

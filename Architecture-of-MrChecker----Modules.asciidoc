@@ -44,7 +44,7 @@ Architecture of MrChecker make use of the following 3 principal design patterns 
 
 Application of Observer pattern between Functional and Core Modules allows for loose coupling of classes and weak intra-module dependencies.     
 
-image::img/lists.PNG["Observer patters", width="450", link="img/observer.PNG"] 
+image::img/observer.PNG["Observer patters", width="450", link="img/observer.PNG"] 
  
 
  

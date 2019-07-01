@@ -173,7 +173,7 @@ Then developer can use properties in named injections. That is possible because 
  
 *Example* - Selenium Module runtime parameters 
 
-image::img/runtimeparameters.PNG["Observer patters", width="450", link="img/runtimeparameters.PNG"] 
+image::img/runtimeparameters.PNG["Observer patters", width="650", link="img/runtimeparameters.PNG"] 
 
 *Initialization of parameters*
 

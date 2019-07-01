@@ -1,4 +1,5 @@
 INTRODUCTION 
 
 MrChecker source code is currently composed of 6 different modules. Core Module, Example Module and 4 Functional Modules enabling framework users to build and perform tests for different types of domains e.g. Selenium or Web API.   
+image::"img/lists.PNG"["Modules"]
 image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"] 

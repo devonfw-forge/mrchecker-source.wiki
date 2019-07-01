@@ -1,12 +1,9 @@
-![](https://github.com/devonfw-forge/mrchecker-source/wiki/img/lists.png)
-image:img/lists.png["MrChecker logo", width="450", link="img/lists.png"] 
-
 
 INTRODUCTION 
 
- 
-
 MrChecker source code is currently composed of 6 different modules. Core Module, Example Module and 4 Functional Modules enabling framework users to build and perform tests for different types of domains e.g. Selenium or Web API.   
+
+image:img/lists.png["MrChecker logo", width="450", link="img/lists.png"] 
 
 
 mrchecker-framework-modules [mrchecker-test-framework] 

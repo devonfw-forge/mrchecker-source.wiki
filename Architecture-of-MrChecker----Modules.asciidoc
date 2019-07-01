@@ -1,60 +1,50 @@
 
-INTRODUCTION 
+== INTRODUCTION 
 
 MrChecker source code is currently composed of 6 different modules. Core Module, Example Module and 4 Functional Modules enabling framework users to build and perform tests for different types of domains e.g. Selenium or Web API.   
 
-image:img/lists.png["Modules", link="img/lists.png"] 
+image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"] 
 
 
-mrchecker-framework-modules [mrchecker-test-framework] 
-mrchecker-core-module 
-mrchecker-database-module 
-mrchecker-example-module 
-mrchecker-security-module 
-mrchecker-selenium-module 
-mrchecker-webapi-module 
- 
+*Core Module*:  provides common features to all functional modules. Manages other modules. For instance it allows to control in one place: 
 
-Core Module:  provides common features to all functional modules. Manages other modules. For instance it allows to control in one place: 
+. Parallelization of tests and test execution (e.g. JUnit management) 
 
-Parallelization of tests and test execution (e.g. JUnit management) 
+. Logging 
 
-Logging 
-
-Loading properties, environment and runtime parameters. 
+. Loading properties, environment and runtime parameters. 
 
 Core Module does not have strong dependency to functional modules which allows for greater modularity and ease of maintenance. 
 
  
 
-Functional Modules: focus on delivering functionalities that are specific to the domain of tests e.g. managing WebDrivers for Selenium, methods to interact with Database Objects or Virtualization for services for WebAPI module. They plug into Core Modules as adapters to make use of common functionalities delivered by Core Module e.g. logging. 
+*Functional Modules*: focus on delivering functionalities that are specific to the domain of tests e.g. managing WebDrivers for Selenium, methods to interact with Database Objects or Virtualization for services for WebAPI module. They plug into Core Modules as adapters to make use of common functionalities delivered by Core Module e.g. logging. 
 
  
 
-Example Module:  is a template for creating new functional modules. It contains all necessary configuration to instantiate a module for a new domain. e.g.  It could be used to extend MrChecker framework with support for Mobile Testing. 
+*Example Module*:  is a template for creating new functional modules. It contains all necessary configuration to instantiate a module for a new domain. e.g.  It could be used to extend MrChecker framework with support for Mobile Testing. 
 
  
 
-DESIGN PATTERNS 
+== DESIGN PATTERNS 
 
  
 
 Architecture of MrChecker make use of the following 3 principal design patterns or techniques: 
 
-Observer pattern 
+. Observer pattern 
 
-Page Object Model pattern 
+. Page Object Model pattern 
 
-Dependency Injection  
-
- 
-
-Observer pattern 
+. Dependency Injection  
 
  
+
+=== Observer pattern 
 
 Application of Observer pattern between Functional and Core Modules allows for loose coupling of classes and weak intra-module dependencies.     
 
+image::img/lists.PNG["Observer patters", width="450", link="img/observer.PNG"] 
  
 
  

@@ -8,6 +8,9 @@ image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"]
 
 
 
+
+
+
 *Core Module*:  provides common features to all functional modules. Manages other modules. For instance it allows to control in one place: 
 
 . Parallelization of tests and test execution (e.g. JUnit management) 
@@ -48,127 +51,50 @@ Application of Observer pattern between Functional and Core Modules allows for l
 
 image::img/observer.PNG["Observer patters", width="450", link="img/observer.PNG"] 
  
-
- 
-
-Machine generated alternative text:
-Selenium 
-Module 
-WebAPI 
-Module 
-Core 
-Module 
-Database 
-Module 
- 
-
- 
-
 In other words Core Module does not need to know which specific module test is run for. When a new module is created it needs to define method to register as observer and implement required methods that are called from Core Module (observed).  Core Module provides an interface for modules to plug-in as adapters. All this makes it simple to extend MrChecker with new functionalities implemented in new modules. 
 
  
 
-More details on plugging in functional modules to core. 
+=== More details on plugging in functional modules to core. 
+
+. Each module must contain module specific BasePage that has addObserver() method used to register itself at Core Module (BaseTestWatcher)as Observer of tests results. 
+
+. Each module BasePage must implement ITestObserver interface. That will assure all methods that can be called back on observing objects by Core Module (Observed object) are there. This is how observer pattern is implemented. 
+
+. Each test class should extend BaseTest.Thanks to that test control will be redirected to  ParallelTestClassRunner and BaseTestWatcher will replace default JUnit test watcher. 
 
  
-
-Each module must contain module specific BasePage that has addObserver() method used to register itself at Core Module (BaseTestWatcher)as Observer of tests results. 
-
-Each module BasePage must implement ITestObserver interface. That will assure all methods that can be called back on observing objects by Core Module (Observed object) are there. This is how observer pattern is implemented. 
-
-Each test class should extend BaseTest.Thanks to that test control will be redirected to  ParallelTestClassRunner and BaseTestWatcher will replace default JUnit test watcher. 
-
- 
-
 The following shows what happens step by step in the framework when a test is executed. 
 
- 
+ image::img/stepbystep.PNG["Modules", width="450", link="img/stepbystep.PNG"] 
 
-Machine generated alternative text:
-Funtional Module API, Selenium 
-extends 
-performs action on 
-Page Object 
-extends 
-Base Page 
-Pag 
-Page Obj 
-@Override 
-addOöserver() 
-@Override 
-onTestFailure() 
-@Override 
-onTestFinish() 
-Core Module 
-BaseTest 
-Specifies 
-Class to 
-handle test 
-results/events 
-BaseTestWatcher 
-registers module 
-as test Observer 
-notifies modules 
-on test result 
- 
+. Test is run from a test class that extends BaseTest from Core Module. BaseTest class defines that BaseTestWatcher should be used to take action on test events, without modyfying them. If something happens to test now e.g. it fails, then BaseTestWatcher will notify all observing objects (Modules) accordingly. 
 
-Test is run from a test class that extends BaseTest from Core Module. BaseTest class defines that BaseTestWatcher should be used to take action on test events, without modyfying them. If something happens to test now e.g. it fails, then BaseTestWatcher will notify all observing objects (Modules) accordingly. 
+. Test performs actions on testing object ("Page"). We can have more than one Page Object type involved. For instance test can operate on API "Page" and "Selenium" page at the same time. API "Page" would represent and endpoint, and Selenium "Page" a web page. So in MrChecker many different modules can be involved at the same time. 
 
-Test performs actions on testing object ("Page"). We can have more than one Page Object type involved. For instance test can operate on API "Page" and "Selenium" page at the same time. API "Page" would represent and endpoint, and Selenium "Page" a web page. So in MrChecker many different modules can be involved at the same time. 
+. Page Object extends BasePage from the Module. 
 
-Page Object extends BasePage from the Module. 
+. Module BasePage implements a number of methods that will finally make "link" to Core Module complete.    
 
-Module BasePage implements a number of methods that will finally make "link" to Core Module complete.    
+. When Page instance is created during test it adds Module to list of Observers for the running test.  
 
-When Page instance is created during test it adds Module to list of Observers for the running test.  
+. BaseTestWatcher listens to test events. It replaces generic Junit TestWatcher. 
 
-BaseTestWatcher listens to test events. It replaces generic Junit TestWatcher. 
+. BaseTestWatcher invokes @Overriden methods on all Modules involved in test.  
 
-BaseTestWatcher invokes @Overriden methods on all Modules involved in test.  
-
-This way all involved Pages will be able to act on test failure or success independently e.g. DB "Page" can close connection and Selenium "Page" can have screenshot taken. On test success all can log in a message in the log. 
-
- 
+. This way all involved Pages will be able to act on test failure or success independently e.g. DB "Page" can close connection and Selenium "Page" can have screenshot taken. On test success all can log in a message in the log. 
 
 Example Module contains all necessary classes that can be copied and adjusted to construct fully the above interaction pattern. 
 
  
-
- 
-
-Page Object Pattern 
-
- 
+=== Page Object Pattern 
 
 Page Object Pattern/Page Object Model is a design pattern where organization and execution of tests follows the principle of responsibility separation. One entity is responsible for describing tested object and actions that can be run against it. Another one is responsible for executing test using methods provided by tested object ("Page").  Among many other benefits POM in testing greatly reduces cost of test framework maintenance. Even though the concept emerged from Selenium/Web testing in MrChecker it is extended across all Functional Modules. 
 
- 
+ image::img/table.PNG["Modules", width="450", link="img/table.PNG"] 
 
-Module 
 
-Page Object represents 
-
-Selenium 
-
-Web Page under certian URL e.g. http://google.pl 
-
-WebAPI 
-
-API endpoint under certain URL  
-
-Security 
-
-URL 
-
-DB 
-
-Database instance identified by JDBC string 
-
-Database table in DB instance identified by JDBC string 
-
- 
-
-Driver is an important addition making use of POM possible. In simple words it allows to perform actions on Pages. Driver examples are Selenium WebDriver for Selenium Module or RestAssure for API Module or JDBCDriver for DB Module.  Eaach module should implement getDriver() method in BasePage so all child pages can interact wth Object Under Test.   Test classes should not use Driver directly, instead they should be calling Page methods that do.  So, the Page class' methods should provide all functionalities that are needed in the Test (and may add new) wrapping and extending methods that are available in the Driver.  
+*Driver* is an important addition making use of POM possible. In simple words it allows to perform actions on *Pages*. Driver examples are Selenium WebDriver for Selenium Module or RestAssure for API Module or JDBCDriver for DB Module.  Eaach module should implement *getDriver()* method in BasePage so all child pages can interact wth Object Under Test.   Test classes should not use *Driver directly*, instead they should be calling *Page* methods that do.  So, the *Page* class' methods should provide all functionalities that are needed in the Test (and may add new) wrapping and extending methods that are available in the *Driver*.  
 
  
 

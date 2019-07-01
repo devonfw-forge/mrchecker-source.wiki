@@ -6,6 +6,8 @@ MrChecker source code is currently composed of 6 different modules. Core Module,
 image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"] 
 
 
+
+
 *Core Module*:  provides common features to all functional modules. Manages other modules. For instance it allows to control in one place: 
 
 . Parallelization of tests and test execution (e.g. JUnit management) 

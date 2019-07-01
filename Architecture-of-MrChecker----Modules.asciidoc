@@ -3,13 +3,8 @@
 
 MrChecker source code is currently composed of 6 different modules. Core Module, Example Module and 4 Functional Modules enabling framework users to build and perform tests for different types of domains e.g. Selenium or Web API.   
 
-image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"] 
-image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"] 
-image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"] 
-image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"] 
 
-
-
+image::img/lists.PNG["Modules", width="450", link="img/lists.PNG"] 
 
 
 
@@ -70,10 +65,7 @@ In other words Core Module does not need to know which specific module test is r
 The following shows what happens step by step in the framework when a test is executed. 
 
 
-
-
-
- image::img/stepbystep.PNG["Test execution", link="img/stepbystep.PNG"] 
+image::img/stepbystep.PNG["Test execution", link="img/stepbystep.PNG"] 
 
 
 

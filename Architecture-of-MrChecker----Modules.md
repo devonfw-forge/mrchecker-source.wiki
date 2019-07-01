@@ -1,3 +1,4 @@
+![](img/lists.png)
 Will be formattted soon.
 
 INTRODUCTION 

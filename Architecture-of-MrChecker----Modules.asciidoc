@@ -95,7 +95,7 @@ Page Object Pattern/Page Object Model is a design pattern where organization and
 
 
 
- image::img/table.PNG["Page Oject Pattern", link="img/table.PNG"] 
+image::img/table.PNG["Page Oject Pattern", link="img/table.PNG"] 
 
 
 
@@ -103,53 +103,32 @@ Page Object Pattern/Page Object Model is a design pattern where organization and
 
  
 
-Dependency Injection 
-
- 
+=== Dependency Injection 
 
 Dependency Injection  is a technique used in software development to promote programming by interfaces and creating weak dependencies between classes. It reduces cost of maintenance because dependencies can easily be changed  in one place (when injection is realized) rather than in all the places where the class is used. MrChecker uses Guice library to implement Dependency Injection. Dependency Injection follow Inversion of Control pattern (IoC). Usually DI is two-step approach. In first step binding of dependencies must be configured. In second step, dependencies are resolved. 
 
  
-
 Examples of use of DI in MrChecker: 
 
  
+1) Properties injections in setter 
 
-Properties injections in setter 
+  //binding 
+  @Singleton 
+  public class PropertiesSettingsModule extends AbstractModule { 
+       ... 
+      Propertiesproperties=loadProperties(path); 
+      Names.bindProperties(binder(),properties); 
+  } 
 
-//binding 
+  //resolving 
+  Public class PropertiesFileSettings{ 
+      ... 
+      @Inject(optional=true) 
+      private void setProperty_1(@Named("name.property_1")Stringpath) 
+      ... 
+  } 
 
-@Singleton 
-
-public class PropertiesSettingsModule extends AbstractModule { 
-
-... 
-
-Propertiesproperties=loadProperties(path); 
-
-Names.bindProperties(binder(),properties); 
-
- 
-
-} 
-
-//resolving 
-
-Public class PropertiesFileSettings{ 
-
-... 
-
-@Inject(optional=true) 
-
-private void setProperty_1(@Named("name.property_1")Stringpath) 
-
-... 
-
- 
-
-} 
-
- 
 
    2) Using Provider (@Provides) to satisfy injection of Environmental variables 
 

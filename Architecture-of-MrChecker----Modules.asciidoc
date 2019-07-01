@@ -132,44 +132,24 @@ Examples of use of DI in MrChecker:
 
    2) Using Provider (@Provides) to satisfy injection of Environmental variables 
 
- 
+  //binding 
+  public class EnvironmentModule extends AbstractModule{ 
+     ... 
+     @Provides 
+     IEnvironmentService provideSpreadsheetEnvironmentService(){ 
+     ... 
+     return SpreadsheetEnvironmentService.getInstance(); 
+     } 
+     ... 
+  } 
 
-//binding 
-
-public class EnvironmentModule extends AbstractModule{ 
-
-... 
-
-@Provides 
-
-IEnvironmentService provideSpreadsheetEnvironmentService(){ 
-
-... 
-
-return SpreadsheetEnvironmentService.getInstance(); 
-
-} 
-
-... 
-
-} 
-
-//resolving 
-
-           public abstract class BaseTest implements IBaseTest{ 
-
-... 
-
-IEnvironmentServiceenvironmentInstance=Guice.createInjector(newEnvironmentModule()).getInstance(IEnvironmentService.class); 
-
-... 
-
-} 
+  //resolving 
+  public abstract class BaseTest implements IBaseTest{ 
+    ... 
+ IEnvironmentServiceenvironmentInstance=Guice.createInjector(newEnvironmentModule()).getInstance(IEnvironmentService.class); 
+ ... } 
 
  
-
- 
-
 PARAMETERS & CONFIGS 
 
  
